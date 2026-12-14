@@ -43,13 +43,13 @@ export default function AboutPage() {
       <section className="space-y-4">
         <h2>Open source and maintained by Om Shejul</h2>
         <p>
-          The frontend code is available on GitHub under the MIT License. You can
+          The code is available on GitHub under the MIT License. You can
           inspect it, report a problem, or contribute an improvement. Please do
           not share account details, phone numbers, or location information in a
           public issue.
         </p>
         <p>
-          View the <a className="text-primary underline" href="https://github.com/omshejul/check-amul-stock-frontend" target="_blank" rel="noopener noreferrer">frontend repository</a> or
+          View the <a className="text-primary underline" href="https://github.com/omshejul/check-amul-stock-frontend" target="_blank" rel="noopener noreferrer">repo</a> or
           read <Link className="text-primary underline" href="/how-it-works">how to create an alert</Link>.
         </p>
       </section>

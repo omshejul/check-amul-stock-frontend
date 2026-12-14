@@ -13,9 +13,27 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-export function ThemeToggle() {
+export function ThemeOptions() {
   const { setTheme } = useTheme();
 
+  return (["light", "dark", "system"] as const).map((theme) => {
+    const Icon = { light: Sun, dark: Moon, system: Monitor }[theme];
+    return (
+      <DropdownMenuItem
+        key={theme}
+        onSelect={() => {
+          setTheme(theme);
+          posthog.capture("theme_changed", { theme });
+        }}
+      >
+        <Icon className="mr-2 h-4 w-4" />
+        <span className="capitalize">{theme}</span>
+      </DropdownMenuItem>
+    );
+  });
+}
+
+export function ThemeToggle() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -26,27 +44,7 @@ export function ThemeToggle() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={() => {
-          setTheme("light");
-          posthog.capture('theme_changed', { theme: 'light' });
-        }}>
-          <Sun className="mr-2 h-4 w-4" />
-          <span>Light</span>
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => {
-          setTheme("dark");
-          posthog.capture('theme_changed', { theme: 'dark' });
-        }}>
-          <Moon className="mr-2 h-4 w-4" />
-          <span>Dark</span>
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => {
-          setTheme("system");
-          posthog.capture('theme_changed', { theme: 'system' });
-        }}>
-          <Monitor className="mr-2 h-4 w-4" />
-          <span>System</span>
-        </DropdownMenuItem>
+        <ThemeOptions />
       </DropdownMenuContent>
     </DropdownMenu>
   );
