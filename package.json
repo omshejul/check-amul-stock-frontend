@@ -28,19 +28,19 @@
     "framer-motion": "^12.23.12",
     "libphonenumber-js": "^1.12.25",
     "lucide-react": "^0.540.0",
-    "next": "15.5.7",
-    "next-auth": "^4.24.11",
+    "next": "15.5.31",
+    "next-auth": "^4.24.15",
     "next-themes": "^0.4.6",
-    "posthog-js": "^1.285.0",
-    "posthog-node": "^5.11.0",
+    "posthog-js": "^1.468.1",
+    "posthog-node": "^5.74.0",
     "react": "19.1.0",
     "react-country-flag": "^3.1.0",
     "react-dom": "19.1.0",
     "react-hook-form": "^7.66.0",
     "react-icons": "^5.5.0",
-    "sharp": "^0.34.4",
+    "sharp": "^0.35.6",
     "tailwind-merge": "^3.3.1",
-    "zod": "^4.1.12"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
@@ -49,9 +49,21 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "15.5.0",
+    "eslint-config-next": "15.5.31",
     "tailwindcss": "^4",
     "tw-animate-css": "^1.3.7",
     "typescript": "^5"
+  },
+  "pnpm": {
+    "overrides": {
+      "sharp": "$sharp",
+      "postcss": "^8.5.23",
+      "preact": "^10.27.3",
+      "nanoid@3": "^3.3.18",
+      "source-map-js": "^1.2.2",
+      "fflate@0.4": "^0.4.9",
+      "semver@7": "^7.8.6",
+      "@opentelemetry/core": "^2.8.0"
+    }
   }
 }
