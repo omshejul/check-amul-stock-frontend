@@ -46,6 +46,28 @@ export default function StockCheckerForm({
   const [success, setSuccess] = useState<string | null>(null);
   const [detectingPincode, setDetectingPincode] = useState(false);
   const [creationProgressIndex, setCreationProgressIndex] = useState(0);
+  const [unservedPincode, setUnservedPincode] = useState<string | null>(null);
+  const signedIn = Boolean(session?.user?.email);
+  const pincodeUnserved =
+    unservedPincode !== null && unservedPincode === formData.deliveryPincode;
+
+  // Only a definite "no" from Amul is shown. If the check fails, stay silent:
+  // the backend checks again when the alert is created.
+  useEffect(() => {
+    const pincode = formData.deliveryPincode;
+    if (!signedIn || pincode.length !== 6) return;
+
+    const controller = new AbortController();
+    fetch(`/api/stock-checker/pincodes/${pincode}`, {
+      signal: controller.signal,
+    })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => {
+        if (data?.served === false) setUnservedPincode(pincode);
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, [formData.deliveryPincode, signedIn]);
 
   useEffect(() => {
     if (!loading) {
@@ -222,6 +244,8 @@ export default function StockCheckerForm({
                   required
                   className="pr-11"
                   maxLength={6}
+                  aria-invalid={pincodeUnserved}
+                  aria-describedby="deliveryPincodeStatus"
                 />
                 <motion.button
                   type="button"
@@ -261,6 +285,15 @@ export default function StockCheckerForm({
                   </AnimatePresence>
                 </motion.button>
               </div>
+              <p
+                id="deliveryPincodeStatus"
+                role="status"
+                className="text-sm text-destructive empty:sr-only"
+              >
+                {pincodeUnserved
+                  ? `Amul doesn't deliver to ${formData.deliveryPincode} yet. Try a different pincode.`
+                  : null}
+              </p>
             </div>
 
             <div className="space-y-2">
