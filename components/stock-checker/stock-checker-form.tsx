@@ -288,11 +288,20 @@ export default function StockCheckerForm({
               <p
                 id="deliveryPincodeStatus"
                 role="status"
-                className="text-sm text-destructive empty:sr-only"
+                className="flex items-start gap-1.5 text-sm text-error empty:sr-only"
               >
-                {pincodeUnserved
-                  ? `Amul doesn't deliver to ${formData.deliveryPincode} yet. Try a different pincode.`
-                  : null}
+                {pincodeUnserved && (
+                  <>
+                    <AlertCircle
+                      className="mt-0.5 h-4 w-4 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      Amul doesn&apos;t deliver to {formData.deliveryPincode}{" "}
+                      yet. Try a different pincode.
+                    </span>
+                  </>
+                )}
               </p>
             </div>
 

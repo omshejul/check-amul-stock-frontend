@@ -19,6 +19,8 @@
   --accent: oklch(0.8696 0.0675 334.8991);
   --accent-foreground: oklch(0.4448 0.1341 324.7991);
   --destructive: oklch(0.5248 0.1368 20.8317);
+  /* Error text and borders. --destructive is a fill, too dark to read in dark mode. */
+  --error: oklch(0.5248 0.1368 20.8317);
   --destructive-foreground: oklch(1.0000 0 0);
   --border: oklch(0.8568 0.0829 328.9110);
   --input: oklch(0.8517 0.0558 336.6002);
@@ -74,6 +76,7 @@
   --accent: oklch(0.3649 0.0508 308.4911);
   --accent-foreground: oklch(0.9647 0.0091 341.8035);
   --destructive: oklch(0.2258 0.0524 12.6119);
+  --error: oklch(0.77 0.13 18);
   --destructive-foreground: oklch(1.0000 0 0);
   --border: oklch(0.3286 0.0154 343.4461);
   --input: oklch(0.3387 0.0195 332.8347);
@@ -127,6 +130,7 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
+  --color-error: var(--error);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-input: var(--input);

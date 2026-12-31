@@ -113,7 +113,7 @@ export function Navbar() {
                       posthog.capture("user-signed-out");
                       signOut();
                     }}
-                    className="cursor-pointer text-destructive focus:text-destructive"
+                    className="cursor-pointer text-error focus:text-error"
                   >
                     Sign out
                   </DropdownMenuItem>
