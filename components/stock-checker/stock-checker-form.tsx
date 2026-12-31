@@ -46,10 +46,12 @@ export default function StockCheckerForm({
   const [success, setSuccess] = useState<string | null>(null);
   const [detectingPincode, setDetectingPincode] = useState(false);
   const [creationProgressIndex, setCreationProgressIndex] = useState(0);
-  const [unservedPincode, setUnservedPincode] = useState<string | null>(null);
+  const [rejectedPincode, setRejectedPincode] = useState<{
+    pincode: string;
+    valid: boolean;
+  } | null>(null);
   const signedIn = Boolean(session?.user?.email);
-  const pincodeUnserved =
-    unservedPincode !== null && unservedPincode === formData.deliveryPincode;
+  const pincodeRejected = rejectedPincode?.pincode === formData.deliveryPincode;
 
   // Only a definite "no" from Amul is shown. If the check fails, stay silent:
   // the backend checks again when the alert is created.
@@ -63,7 +65,9 @@ export default function StockCheckerForm({
     })
       .then((response) => (response.ok ? response.json() : null))
       .then((data) => {
-        if (data?.served === false) setUnservedPincode(pincode);
+        if (data?.served === false) {
+          setRejectedPincode({ pincode, valid: data.valid !== false });
+        }
       })
       .catch(() => {});
     return () => controller.abort();
@@ -244,7 +248,7 @@ export default function StockCheckerForm({
                   required
                   className="pr-11"
                   maxLength={6}
-                  aria-invalid={pincodeUnserved}
+                  aria-invalid={pincodeRejected}
                   aria-describedby="deliveryPincodeStatus"
                 />
                 <motion.button
@@ -290,15 +294,16 @@ export default function StockCheckerForm({
                 role="status"
                 className="flex items-start gap-1.5 text-sm text-error empty:sr-only"
               >
-                {pincodeUnserved && (
+                {pincodeRejected && (
                   <>
                     <AlertCircle
                       className="mt-0.5 h-4 w-4 shrink-0"
                       aria-hidden="true"
                     />
                     <span>
-                      Amul doesn&apos;t deliver to {formData.deliveryPincode}{" "}
-                      yet. Try a different pincode.
+                      {rejectedPincode.valid
+                        ? `Amul doesn't deliver to ${rejectedPincode.pincode} yet. Try a different pincode.`
+                        : `We couldn't find pincode ${rejectedPincode.pincode}. Check the number and try again.`}
                     </span>
                   </>
                 )}
