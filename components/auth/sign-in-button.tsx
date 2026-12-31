@@ -8,7 +8,7 @@ export default function SignInButton() {
   return (
     <Button onClick={() => {
       posthog.capture('sign_in_clicked', { provider: 'google' });
-      signIn("google");
+      signIn("google", { callbackUrl: "/#stock-monitor" });
     }} size="lg" className="gap-2">
       <svg className="w-5 h-5" viewBox="0 0 24 24">
         <path

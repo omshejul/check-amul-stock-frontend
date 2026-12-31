@@ -31,7 +31,7 @@ export default function SignIn() {
     const checkSession = async () => {
       const session = await getSession();
       if (session) {
-        router.push("/");
+        router.push("/#stock-monitor");
       }
     };
 
@@ -65,7 +65,7 @@ export default function SignIn() {
                   provider_id: provider.id,
                   provider_name: provider.name
                 });
-                signIn(provider.id, { callbackUrl: "/" });
+                signIn(provider.id, { callbackUrl: "/#stock-monitor" });
               }}
               className="w-full gap-2"
               variant="outline"
